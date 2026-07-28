@@ -25,7 +25,13 @@ with t1:
     if st.button("Check USGS 3DEP LiDAR availability",type="primary"):
         try:
             with st.spinner("Searching The National Map..."): p,dbg=search_lidar_products(lat,lon,float(radius))
-            st.session_state.products=[asdict(x) for x in p];st.session_state.search_debug=dbg; st.success(f"Found {len(p)} product(s).") if p else st.warning("No LAS/LAZ products returned. See diagnostics.")
+            st.session_state.products = [asdict(x) for x in p]
+st.session_state.search_debug = dbg
+
+if p:
+    st.success(f"Found {len(p)} product(s).")
+else:
+    st.warning("No LAS/LAZ products returned. See diagnostics.")
         except Exception as e: st.error(f"USGS search failed: {e}")
 with t2:
     pdicts=st.session_state.products
